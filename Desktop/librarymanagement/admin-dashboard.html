@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Dashboard - Library Management</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #74ebd5, #9face6);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    header {
+      background-color: #2c3e50;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 40px;
+      font-size: 22px;
+      font-weight: bold;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .datetime {
+      font-size: 16px;
+      font-weight: normal;
+    }
+
+    footer {
+      background-color: #2c3e50;
+      color: white;
+      text-align: center;
+      padding: 12px 0;
+      margin-top: auto;
+      font-size: 14px;
+    }
+
+    .dashboard {
+      background-color: #fff;
+      padding: 50px 40px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      text-align: center;
+      width: 90%;
+      max-width: 500px;
+      margin: 40px auto;
+    }
+
+    h2 {
+      font-size: 2rem;
+      color: #2c3e50;
+      margin-bottom: 30px;
+    }
+
+    .dashboard a {
+      display: block;
+      margin: 15px auto;
+      padding: 14px 30px;
+      font-size: 18px;
+      color: white;
+      background: linear-gradient(45deg, #3498db, #6dd5fa);
+      border: none;
+      border-radius: 50px;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      width: 80%;
+      max-width: 300px;
+    }
+
+    .dashboard a:hover {
+      background: linear-gradient(45deg, #2980b9, #00c6ff);
+      transform: scale(1.05);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .back-link {
+      display: block;
+      text-align: center;
+      margin-top: 20px;
+      text-decoration: none;
+      color: #2980b9;
+      font-weight: bold;
+      transition: color 0.2s;
+    }
+
+    .back-link:hover {
+      color: #1a5276;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div>Admin Dashboard - Digital Library</div>
+    <div class="datetime" id="datetime"></div>
+  </header>
+
+  <div class="dashboard">
+    <h2>Welcome, Admin</h2>
+    <a href="insert-student.html">Add Student</a>
+    <a href="show-student.php">Show Student</a>
+    <a href="update-student.php">Update Student</a>
+    <a class="back-link" href="index.html">← Logout / Back to Home</a>
+  </div>
+
+  <footer>
+    © 2025 Digital Library | Admin Dashboard
+  </footer>
+
+  <script>
+    function updateDateTime() {
+      const now = new Date();
+      const date = now.toLocaleDateString();
+      const time = now.toLocaleTimeString();
+      document.getElementById('datetime').textContent = `${date} | ${time}`;
+    }
+
+    setInterval(updateDateTime, 1000);
+    updateDateTime();
+  </script>
+
+</body>
+</html>
